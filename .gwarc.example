@@ -1,0 +1,42 @@
+{
+  "commit": {
+    "types": [
+      { "value": "feat", "name": "feat:     A new feature" },
+      { "value": "fix", "name": "fix:      A bug fix" },
+      { "value": "docs", "name": "docs:     Documentation only changes" },
+      { "value": "style", "name": "style:    Code style changes (formatting, etc)" },
+      { "value": "refactor", "name": "refactor: Code refactoring" },
+      { "value": "perf", "name": "perf:     Performance improvements" },
+      { "value": "test", "name": "test:     Adding or updating tests" },
+      { "value": "build", "name": "build:    Build system or dependencies" },
+      { "value": "ci", "name": "ci:       CI configuration changes" },
+      { "value": "chore", "name": "chore:    Other changes" },
+      { "value": "revert", "name": "revert:   Revert a previous commit" }
+    ],
+    "scopes": [],
+    "allowCustomScopes": true,
+    "allowBreakingChanges": ["feat", "fix"]
+  },
+  "branch": {
+    "prefixes": ["feature", "bugfix", "hotfix", "release", "chore"],
+    "separator": "/",
+    "allowCustomPrefix": true
+  },
+  "changelog": {
+    "output": "CHANGELOG.md",
+    "types": {
+      "feat": "Features",
+      "fix": "Bug Fixes",
+      "perf": "Performance Improvements",
+      "revert": "Reverts",
+      "docs": "Documentation",
+      "style": "Styles",
+      "refactor": "Code Refactoring",
+      "test": "Tests",
+      "build": "Build System",
+      "ci": "Continuous Integration",
+      "chore": "Chores"
+    },
+    "includeTypes": ["feat", "fix", "perf", "revert"]
+  }
+}

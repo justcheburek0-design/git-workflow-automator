@@ -11,6 +11,10 @@ const commitCommand = require('./commands/commit');
 const branchCommand = require('./commands/branch');
 const changelogCommand = require('./commands/changelog');
 const initCommand = require('./commands/init');
+const historyCommand = require('./commands/history');
+const statsCommand = require('./commands/stats');
+const releaseCommand = require('./commands/release');
+const validateCommand = require('./commands/validate');
 
 program
   .name('gwa')
@@ -57,6 +61,47 @@ program
   .description('Initialize GWA in current repository')
   .option('-f, --force', 'Overwrite existing config')
   .action(initCommand);
+
+// History command
+program
+  .command('history')
+  .alias('h')
+  .description('Show commit history with filtering')
+  .option('-t, --type <type>', 'Filter by commit type')
+  .option('-s, --scope <scope>', 'Filter by scope')
+  .option('-b, --breaking', 'Show only breaking changes')
+  .option('-l, --limit <number>', 'Limit number of commits', parseInt)
+  .option('-f, --from <ref>', 'Start from ref')
+  .option('--to <ref>', 'End at ref')
+  .action(historyCommand);
+
+// Stats command
+program
+  .command('stats')
+  .description('Show repository statistics')
+  .option('-l, --limit <number>', 'Limit results per category', parseInt)
+  .action(statsCommand);
+
+// Release command
+program
+  .command('release')
+  .alias('r')
+  .description('Create a new release with tag')
+  .option('-v, --version <version>', 'Version number (e.g., v1.0.0)')
+  .option('-m, --message <message>', 'Release notes')
+  .action(releaseCommand);
+
+// Validate command
+program
+  .command('validate')
+  .alias('v')
+  .description('Validate commit messages')
+  .option('-f, --from <ref>', 'Start from ref')
+  .option('--to <ref>', 'End at ref')
+  .option('-l, --limit <number>', 'Limit number of commits', parseInt)
+  .option('--strict', 'Exit with error if any invalid commits')
+  .option('--verbose', 'Show all commits')
+  .action(validateCommand);
 
 // Status command
 program
